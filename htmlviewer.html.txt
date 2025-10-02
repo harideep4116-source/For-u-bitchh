@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      overflow: hidden;
+    }
+    .page {
+      text-align: center;
+      display: none;
+      max-width: 650px;
+      padding: 40px;
+      border-radius: 25px;
+      background: rgba(255,255,255,0.05);
+      box-shadow: 0 0 30px rgba(255,77,109,0.7);
+      animation: fade 1s ease;
+    }
+    .page.active {
+      display: block;
+    }
+    h1 {
+      color: #ff4d6d;
+      text-shadow: 0 0 25px #ff4d6d;
+    }
+    p {
+      font-size: 1.3em;
+      margin: 20px 0;
+    }
+    .btn {
+      padding: 14px 30px;
+      margin: 15px;
+      border: none;
+      border-radius: 40px;
+      font-size: 1.2em;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+    .next {
+      background: #ff4d6d;
+      color: white;
+      box-shadow: 0 0 15px #ff4d6d;
+    }
+    .yes {
+      background: #ff4d6d;
+      color: white;
+      box-shadow: 0 0 20px #ff4d6d, 0 0 40px #ff4d6d;
+    }
+    .no {
+      background: #333;
+      color: #aaa;
+      box-shadow: 0 0 15px #555;
+    }
+    .btn:hover {
+      transform: scale(1.15);
+    }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Falling hearts */
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      animation: fall linear forwards;
+      color: #ff4d6d;
+      text-shadow: 0 0 12px #ff4d6d;
+      z-index: -1;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Page 1 -->
+  <div class="page active" id="page1">
+    <h1>💬 Hey...</h1>
+    <p>I’ve been holding this inside for way too long...</p>
+    <button class="btn next" onclick="nextPage(2)">Next ➡️</button>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="page" id="page2">
+    <h1>🌹 Honestly...</h1>
+    <p>I can’t hold back anymore... every heartbeat whispers your name ❤️</p>
+    <button class="btn next" onclick="nextPage(3)">Next ➡️</button>
+  </div>
+
+  <!-- Page 3 -->
+  <div class="page" id="page3">
+    <h1>💖 You’re My World</h1>
+    <p>You mean more to me than the stars, the skies, the entire universe...</p>
+    <button class="btn next" onclick="nextPage(4)">Next ➡️</button>
+  </div>
+
+  <!-- Page 4 -->
+  <div class="page" id="page4">
+    <h1>🔥 The Truth...</h1>
+    <p>My heart overflows with love for you. I can’t imagine life without you.</p>
+    <button class="btn next" onclick="nextPage(5)">Next ➡️</button>
+  </div>
+
+  <!-- Page 5 -->
+  <div class="page" id="page5">
+    <h1>💍 The Question...</h1>
+    <p>Will you be mine, forever and always?</p>
+    <button class="btn yes" onclick="sayYes()">YES ❤️</button>
+    <button class="btn no" onclick="sayNo()">NO 💔</button>
+  </div>
+
+  <script>
+    let noClicks = 0;
+
+    function nextPage(pageNumber) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById("page" + pageNumber).classList.add("active");
+      releaseHearts(20); // extra hearts each page
+    }
+
+    function sayYes() {
+      document.body.innerHTML = "<h1 style='color:#ff4d6d;font-size:3em;text-align:center;margin-top:20%;text-shadow:0 0 40px #ff4d6d;'>💍 You said YES! 💍<br>My love for you is endless ❤️🔥</h1>";
+      releaseHearts(100); // shower of hearts
+      setInterval(() => releaseHearts(20), 800); // hearts keep coming forever
+    }
+
+    function sayNo() {
+      noClicks++;
+      if(noClicks === 1) {
+        alert("🥺 Please... I can’t hold back, this means so much to me.");
+      } else if(noClicks === 2) {
+        alert("💔 Don’t break my heart... You are my everything.");
+      } else if(noClicks === 3) {
+        alert("😭 Please, I’m begging... you’re the love of my life.");
+      } else {
+        alert("🙏 I’ll never stop loving you, no matter what...");
+      }
+      releaseHearts(15); // even when no, hearts overflow
+    }
+
+    function releaseHearts(count) {
+      for (let i = 0; i < count; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (15 + Math.random() * 25) + "px";
+        heart.style.animationDuration = (2 + Math.random() * 4) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+      }
+    }
+
+    // initial hearts forever
+    setInterval(() => releaseHearts(5), 500);
+  </script>
+</body>
+</html>
